@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-
+from django.http import HttpResponse  # add this for a quick homepage
+from django.views.generic import RedirectView
+# Simple homepage view
+def home(request):
+    return HttpResponse("Welcome to Health Easy!")
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/',include('accounts.urls')),
@@ -26,4 +30,5 @@ urlpatterns = [
     path('payments/',include('payments.urls')),
     path('ml_app/',include('ml_app.urls')),
     path('history/',include('history.urls')),
+    path('', RedirectView.as_view(url='/accounts/', permanent=False)),
 ]

@@ -38,5 +38,10 @@
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
     "vite": "^6.0.5"
-  }
+  },
+  "description": "git fetch origin → Get the latest changes ✅ git merge origin/friend-branch → Merge into your current branch ✅ git pull origin friend-branch → Directly pull and merge ✅ git push origin your-branch → Push changes after merging",
+  "main": "eslint.config.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

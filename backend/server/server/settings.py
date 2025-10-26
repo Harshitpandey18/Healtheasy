@@ -29,7 +29,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv('SECRET_KEY')
+SECRET_KEY = 'mb6$e7v3e^q&-q(0ki$4jpe=2y-l%p%hfqyjw1+c*x-8xz*2!_'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -79,7 +79,10 @@ from corsheaders.defaults import default_headers
 # CORS Configuration
 CORS_ALLOW_CREDENTIALS = True  # ✅ Required for sending cookies (e.g., HttpOnly JWT tokens)
 CORS_ALLOW_ALL_ORIGINS = False  # ❌ Do not use True when using credentials
-CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "").split(",")
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost',
+    'http://127.0.0.1',
+]
 CORS_ALLOW_HEADERS = list(default_headers) + [
     "Authorization",
     "Content-Type",
@@ -89,7 +92,10 @@ CORS_ALLOW_HEADERS = list(default_headers) + [
 CSRF_COOKIE_SECURE = False  # ✅ Set to True in production (HTTPS required)
 CSRF_COOKIE_HTTPONLY = False  # ✅ Must be False so the frontend can read it
 CSRF_COOKIE_SAMESITE = "None"  # ✅ Required for cross-origin requests with cookies
-CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS  # ✅ Trusted origins for CSRF protection
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost',
+    'http://127.0.0.1',
+]# ✅ Trusted origins for CSRF protection
 
 # Cookies & Sessions Settings (Needed for JWT & Cookies)
 SESSION_COOKIE_SECURE = False  # ✅ Set to True in production (HTTPS required)
@@ -162,13 +168,14 @@ WSGI_APPLICATION = 'server.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('DATABASE_NAME'),
-        'USER': os.getenv('DATABASE_USER'),
-        'PASSWORD': os.getenv('DATABASE_PASSWORD'),
-        'HOST': os.getenv('DATABASE_HOST'),
-        'PORT': os.getenv('DATABASE_PORT'),
+        'NAME': 'mydatabase',
+        'USER': 'ankitpachauri',        # your PostgreSQL user
+        'PASSWORD': 'yourpassword',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
+
 
 
 # Password validation
